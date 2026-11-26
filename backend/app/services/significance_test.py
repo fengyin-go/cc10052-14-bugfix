@@ -40,13 +40,24 @@ class SignificanceTestService(BaseModuleService):
         entry["pending"] = False
         if p_num < 0.05:
             attr_rows = store.rows("attr_analysis")
+            metric_code = str(entry.get("指标编码", ""))
+            # 归因因子必须带上数据窗口与归因方法，否则同实验不同窗口/方法的
+            # 因子会在归一化时被错误合并。
+            compute = next(
+                (r for r in store.rows("metric_compute")
+                 if r.get("指标编码") == metric_code and r.get("status") == "已完成"),
+                None,
+            )
+            window = str((compute or {}).get("计算窗口") or "最近7天")
             attr_rows.append({
                 "id": max((int(r.get("id", 0)) for r in attr_rows), default=0) + 1,
                 "归因批次": f"AT-{entry_id}-{datetime.now(timezone.utc).timestamp():.0f}",
                 "实验编码": entry.get("实验编码", ""),
-                "贡献因子": entry.get("指标编码", ""),
+                "数据窗口": window,
+                "贡献因子": metric_code,
                 "贡献权重": "0.62",
                 "归因方法": "shapley",
+                "版次": "v1",
                 "status": "排队中",
                 "pending": True,
                 "abnormal": False,

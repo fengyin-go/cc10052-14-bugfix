@@ -15,6 +15,13 @@
       </div>
     </header>
 
+    <p class="page-desc" v-if="meta.key === 'attr_analysis'" data-testid="attr-scope-hint">
+      同名因子请按「实验编码 + 数据窗口 + 归因方法」区分归属范围；版次区分同一因子被更正后的提交。
+    </p>
+
+    <AttributionScopePanel v-if="meta.key === 'attr_analysis'" />
+    <ReportEvidencePanel v-if="meta.key === 'report_gen'" />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -103,6 +110,8 @@ import {
   moduleMeta,
   runAction as applyAction,
 } from '@/api/backend-service'
+import AttributionScopePanel from '@/components/AttributionScopePanel.vue'
+import ReportEvidencePanel from '@/components/ReportEvidencePanel.vue'
 import type { EntryRow } from '@/data/types'
 
 const props = defineProps<{ moduleKey: string }>()

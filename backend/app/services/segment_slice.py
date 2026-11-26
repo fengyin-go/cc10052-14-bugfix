@@ -108,6 +108,7 @@ class SegmentSliceService(BaseModuleService):
             "实验编码": exp_code,
             "报告模板": "切片下钻模板",
             "数据窗口": "最近7天",
+            "归因方法": "shapley",
             "生成状态": "排队中",
             "status": "排队中",
             "pending": True,
